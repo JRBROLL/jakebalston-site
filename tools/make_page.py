@@ -97,7 +97,7 @@ for p in P:
         "thumbnailUrl": f"{DOMAIN}/img/{slug}-{i+1:02d}-t.jpg", "description": ALT(slug, i, p, who),
         "name": f'{p["title"]}, photograph {i+1}', "creator": {"@id": DOMAIN + "/#jake"}, "creditText": "Jake Balston",
         "copyrightNotice": "© Jake Balston", "copyrightHolder": {"@id": DOMAIN + "/#jake"},
-        "acquireLicensePage": DOMAIN + "/information/", **artwork(slug, i)} for i in shown_]
+        "license": DOMAIN + "/information/", "acquireLicensePage": DOMAIN + "/information/", **artwork(slug, i)} for i in shown_]
     write(f"/{slug}/", page(f"/{slug}/", title, desc, body, [PERSON, work], slug, "article"))
     og(slug, p.get("cover", 1))
 

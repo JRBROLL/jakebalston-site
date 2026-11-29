@@ -532,7 +532,7 @@ function renderInfo(){
   const book=isBook();
   const t=fitDisplay("Photographs of buildings, for the people who make them.", book?6:12);
   const inv=`<div class="inv">
-    <div class="k">Contact</div><div class="v"><a href="mailto:info@jakebalston.com">info@jakebalston.com</a><div>+44 7791 760 474</div><div><a href="https://instagram.com/jakebalston">Instagram</a></div></div>
+    <div class="k">Contact</div><div class="v"><a href="mailto:info@jakebalston.com">info@jakebalston.com</a><div>+44 7791 760 474</div><div><a href="https://instagram.com/jakebalston">Instagram</a></div><div class="dim" style="margin-top:6px">Image licensing enquiries welcome</div></div>
     <div class="k">Project awards</div><div class="v">${AWARDS.map(([y,a,p])=>`<div>${esc(a)} <span>${esc(p)}, ${y}</span></div>`).join("")}</div>
     <div class="k">Publications</div><div class="v">${PRESS.map(([a,p])=>`<div>${esc(a)} <span>${esc(p)}</span></div>`).join("")}</div>
     <div class="k">Books</div><div class="v">${BOOKS.map(([a,p])=>`<div>${esc(a)} <span>${esc(p)}</span></div>`).join("")}</div>
