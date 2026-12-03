@@ -91,7 +91,7 @@ for p in P:
             "dateCreated": p.get("year")}
     if p.get("place"): work["contentLocation"] = {"@type": "Place", "name": p["place"]}
     if who: work["about"] = {"@type": "Organization", "name": who, **({"url": p["site"]} if p.get("site") else {})}
-    if p.get("credits"): work["contributor"] = [{"@type": "Organization", "name": c[1], **({"url": c[2]} if len(c) > 2 else {})} for c in p["credits"]]
+    if p.get("credits"): work["contributor"] = [{"@type": "Organization", "name": c[1], **({"url": c[2]} if len(c) > 2 else {})} for c in p["credits"] if not (len(c) > 2 and isinstance(c[2], list))]
     shown_ = [i for i in range(p["count"]) if (i+1) not in (C["DROPS"].get(slug) or [])]
     work["associatedMedia"] = [{"@type": "ImageObject", "contentUrl": f"{DOMAIN}/img/{slug}-{i+1:02d}.jpg",
         "thumbnailUrl": f"{DOMAIN}/img/{slug}-{i+1:02d}-t.jpg", "description": ALT(slug, i, p, who),
