@@ -509,7 +509,8 @@ function renderJournal(list, book){
     }
     while(rowY.length<=row) rowY.push(rowY.length? rowY[rowY.length-1]+pitch+rh*(rnd(++k)*.3) : 0);
     let cx=pageX(pg)+start, y=rowY[row], h=rh;
-    html+=`<div class="jset" style="left:${cx}px;top:${y+(rh-h)}px;height:${h}px">`+
+    const cwid=it.prints.reduce((a,z)=>a+h*z.r,0)+hair*(it.prints.length-1);   // the cluster box spans its prints, so the hairline gaps between them keep the hover
+    html+=`<div class="jset" style="left:${cx}px;top:${y+(rh-h)}px;height:${h}px;width:${cwid}px">`+
       it.prints.map((q,j)=>{ const pw=h*q.r, l=it.prints.slice(0,j).reduce((a,z)=>a+h*z.r+hair,0);
         return `<a href="/${it.p.slug}/" style="left:${l}px;width:${pw}px"><img loading="lazy" src="${q.src}" alt="${altText(it.p,q.i)}"></a>`; }).join("")+
       `<span class="n">${fmtDate(it.date)}</span></div>`;
