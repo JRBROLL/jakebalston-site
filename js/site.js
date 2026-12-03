@@ -501,6 +501,7 @@ function renderJournal(list, book){
     let start = x===0 ? (P.jGap!=null&&pg>0 ? col*P.jGap : indent()) : x + (P.jGap!=null ? col*P.jGap : col*(.5+Math.floor(rnd(++k)*2)*.5));   // half a column to a column between entries, so the sheet feels full
     if(P.jGap==null) start=Math.round(start/(col/2))*(col/2);   // hand-set gaps are kept exact
     if(x===0 && start+w>PW) start=0;                  // a fresh page always takes the cluster
+    if(x>0 && start+w>PW && P.jGap==null){ const tight=x+col*.35; if(tight+w<=PW) start=tight; }   // if the looser gap pushes it off the row, try the tightest gap first
     if(start+w>PW){                                     // no room: next page, or the next row
       pg++; x=0; if(pg>=pages){ pg=0; row++; }
       start=Math.round(indent()/(col/2))*(col/2);
