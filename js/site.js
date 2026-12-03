@@ -493,27 +493,28 @@ function renderJournal(list, book){
     const sc = w>PW*.92 ? (PW*.92-hair*(it.prints.length-1))/(w-hair*(it.prints.length-1)) : 1;   // a wide cluster is shrunk to fit its page
     if(sc<1) w=PW*.92;
     // every row starts at the very left; the space between entries varies (on the right page, from the spine)
-    const indent=()=> pg===0 ? 0 : col*Math.floor(rnd(++k)*5)*.5;
+    const indent=()=> pg===0 ? 0 : col*Math.floor(rnd(++k)*3)*.5;
     // hand placement where set: jRow starts a new row, jPage moves to the next page, jGap sets the space before (in columns)
     const P=it.p;
     if((P.jRow && (x>0||pg>0)) || (P.jPage && x>0)){ pg++; x=0; if(P.jRow||pg>=pages){ pg=0; row++; } }
-    let start = x===0 ? (P.jGap!=null&&pg>0 ? col*P.jGap : indent()) : x + (P.jGap!=null ? col*P.jGap : col*(1+Math.floor(rnd(++k)*4)*.5));   // at least a column between entries
+    let start = x===0 ? (P.jGap!=null&&pg>0 ? col*P.jGap : indent()) : x + (P.jGap!=null ? col*P.jGap : col*(.5+Math.floor(rnd(++k)*2)*.5));   // half a column to a column between entries, so the sheet feels full
     if(P.jGap==null) start=Math.round(start/(col/2))*(col/2);   // hand-set gaps are kept exact
     if(x===0 && start+w>PW) start=0;                  // a fresh page always takes the cluster
+    let fit=1;                                          // a cluster that nearly fits the space left is eased down (to 80%) rather than leaving a gap
+    if(x>0 && start+w>PW && PW-start>=w*.8){ fit=(PW-start)/w; w=PW-start; }
     if(start+w>PW){                                     // no room: next page, or the next row
       pg++; x=0; if(pg>=pages){ pg=0; row++; }
       start=Math.round(indent()/(col/2))*(col/2);
       if(start+w>PW) start=0;
     }
     while(rowY.length<=row) rowY.push(rowY.length? rowY[rowY.length-1]+pitch+rh*(rnd(++k)*.3) : 0);
-    let cx=pageX(pg)+start, y=rowY[row], h=rh*sc;
+    let cx=pageX(pg)+start, y=rowY[row], h=rh*sc*fit;
     html+=`<div class="jset" style="left:${cx}px;top:${y+(rh-h)}px;height:${h}px">`+
       it.prints.map((q,j)=>{ const pw=h*q.r, l=it.prints.slice(0,j).reduce((a,z)=>a+h*z.r+hair,0);
         return `<a href="/${it.p.slug}/" style="left:${l}px;width:${pw}px"><img loading="lazy" src="${q.src}" alt="${altText(it.p,q.i)}"></a>`; }).join("")+
       `<span class="n">${fmtDate(it.date)}</span></div>`;
     x=start+w;
     const nx=(items[n+1]||{}).p||{};
-    if(nx.jGap==null && !nx.jPage && !nx.jRow && x>col*2.5 && rnd(++k)<.35){ pg++; x=0; if(pg>=pages){ pg=0; row++; } }      // sometimes a page row keeps just one cluster
   });
   const H=(rowY[row]||0)+pitch;
   swap(`<div class="cell" style="grid-column:1/13"><div class="tbox full" style="display:block"><div class="scroll" style="height:100%"><div class="jsheet" style="height:${H}px">${html}</div></div></div></div>`);
