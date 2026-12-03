@@ -85,7 +85,7 @@ for p in P:
     alts = "".join(f'<li><img src="/img/{slug}-{i+1:02d}-t.jpg" alt="{e(ALT(slug,i,p,who))}" loading="lazy" width="{round(800*C["DIMS"][slug][i][0]/max(C["DIMS"][slug][i]))}" height="{round(800*C["DIMS"][slug][i][1]/max(C["DIMS"][slug][i]))}"></li>'
                    for i in range(p["count"]) if (i+1) not in (C["DROPS"].get(slug) or []))
     facts = "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in [(p.get("archLabel") or "Architect", who), *[(c[0], c[1]) for c in p.get("credits") or []], ("With", p.get("with")), ("Location", p.get("place")), ("Year", p.get("year")), ("Recognition", p.get("note"))] if v)
-    body = f'<h1>{e(p["title"])}</h1>{NAV}<dl>{facts}</dl><p>{e(p.get("text",""))}</p>{quotes}<p>{n} photographs by Jake Balston.</p><ul>{alts}</ul>'
+    body = f'<h1>{e(p["title"])}</h1>{NAV}<dl>{facts}</dl><p>{e(p.get("text",""))}</p>{quotes}<p>{n} photograph{"" if n == 1 else "s"} by Jake Balston.</p><ul>{alts}</ul>'
     work = {"@type": "ImageGallery" if not J else "CreativeWork", "url": f"{DOMAIN}/{slug}/", "name": p["title"],
             "description": desc, "author": {"@id": DOMAIN + "/#jake"}, "image": f"{DOMAIN}/og/{slug}.jpg",
             "dateCreated": p.get("year")}

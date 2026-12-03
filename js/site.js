@@ -351,7 +351,7 @@ function openerInner(p){
       const val = u ? `<a class="ext" href="${u}" target="_blank" rel="noopener">${esc(v)}</a>` : k===(p.archLabel||"Architect") && p.site ? `<a class="ext" href="${p.site}" target="_blank" rel="noopener">${esc(v)}</a>` : k==="Colour" ? v : esc(v);
       return `<div class="lab">${k}</div><div style="margin-bottom:10px" class="${k==="Recognition"?"acc":""}">${val}</div>`; }).join("");
   return `<div style="grid-column:1/4;grid-row:1">${facts}</div>
-    <div style="grid-column:4/7;grid-row:1">${p.text?esc(p.text):''}<div class="lab" style="margin-top:14px">${shown(p).length} photographs</div></div>
+    <div style="grid-column:4/7;grid-row:1">${p.text?esc(p.text):''}<div class="lab" style="margin-top:14px">${shown(p).length} photograph${shown(p).length===1?"":"s"}</div></div>
     <div class="display" style="grid-column:1/7;grid-row:3;font-size:${t.fs}px">${t.html}</div>`;
 }
 function renderProject(){
