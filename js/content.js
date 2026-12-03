@@ -66,7 +66,7 @@ const ARTWORKS = {"hyll": {"4": ["A Shiver of the Trees", "Philip Maltman", "htt
 const DROPS = {"osprey-house":[22], "grand-street":[4,12,25], "cambridge-place":[9]};
 
 /* ---- Each project's Wada colour combination (plate number) ---- */
-const PROJECT_COLOUR = {"wild-england":234,"of-possible-models":344,"mb":50,"lulworth-lodge":60,"firefly-adventures":94,"clifton-cathedral":104,"pen-y-fan":321,"josh-lynott":52,"scotland":343,"george-baggaley":190,"hyll":234,"benjamin-torrens":296,"chatham":190,"osprey-house":243,"th-house":246,"grand-street":126,"deyne-avenue":266,"bethesda":"296b","cambridge-place":214,
+const PROJECT_COLOUR = {"wild-england":234,"of-possible-models":329,"mb":50,"lulworth-lodge":60,"firefly-adventures":94,"clifton-cathedral":104,"pen-y-fan":321,"josh-lynott":52,"scotland":343,"george-baggaley":190,"hyll":234,"benjamin-torrens":296,"chatham":190,"osprey-house":243,"th-house":246,"grand-street":126,"deyne-avenue":266,"bethesda":"296b","cambridge-place":214,
   "hampstead-house":310,"garden-apartments":270,"lalliance":151,"windermere":343};
 
 /* ---- Information page ---- */
