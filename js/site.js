@@ -4,6 +4,9 @@
 /* Colour: combinations from Sanzo Wada, A Dictionary of Color Combinations (1933).
    Each combination gives a pale colour (tinted into the paper), a deep colour (the ink) and an accent for small details. */
 const WADA = {   // exact swatches only. pale = paper, ink = text, acc = small details (a third colour from the same plate, or the ink when the third is too pale to read)
+  "343b":{pale:"#ebd3a2", ink:"#064f6e", acc:"#ae5224", names:"Ivory Buff · Vandar Poel's Blue · Burnt Sienna", plate:343},
+  241:{pale:"#ffefae", ink:"#547076", acc:"#c5a56e", names:"Pale Lemon Yellow · Dark Medici Blue · Isabella Color · Red Orange"},
+  295:{pale:"#fdbf68", ink:"#006eb8", acc:"#1e0e3f", names:"Cream Yellow · Blue · Dull Violet Black · Yellow"},
   344:{pale:"#fdc57e", ink:"#1c4286", acc:"#1c4286", names:"Cinnamon Buff · Deep Lyons Blue · Aconite Violet · Black"},
   296:{pale:"#f5ecc2", ink:"#34454c", acc:"#71502f", names:"Sulpher Yellow · Slate Color · Pale Raw Umber"},
   "296b":{pale:"#f5ecc2", ink:"#71502f", acc:"#34454c", names:"Sulpher Yellow · Pale Raw Umber · Slate Color", plate:296},
@@ -26,7 +29,7 @@ const WADA = {   // exact swatches only. pale = paper, ink = text, acc = small d
   343:{pale:"#ebd3a2", ink:"#ae5224", acc:"#064f6e", names:"Ivory Buff · Burnt Sienna · Vandar Poel's Blue"},
 };
 // Every swatch on each plate, in the book's order, for the little colour tag at the left edge
-const PLATE_SWATCHES = {"344": ["#fdc57e", "#1c4286", "#a36aa5", "#111314"], "50": ["#ebd3a2", "#4e1d4c"], "94": ["#ebd3a2", "#004f46"], "104": ["#f5ecc2", "#a62c37"], "60": ["#ffefae", "#12354e"], "321": ["#f5ecc2", "#253122", "#97acc8", "#b59392"], "52": ["#f5ecc2", "#111314"], "234": ["#fdc57e", "#71502f", "#a7d4e4"], "266": ["#e31f26", "#ebd3a2", "#8fa071", "#00978d"], "310": ["#f5ecc2", "#eeb480", "#837e31", "#253122"], "296": ["#f5ecc2", "#d8a37b", "#71502f", "#34454c"], "190": ["#ebd3a2", "#d96629", "#111314"], "243": ["#bb7125", "#ebd3a2", "#6b7140", "#34454c"], "246": ["#f8b6ba", "#a84222", "#f5ecc2", "#fdc57e"], "126": ["#ebd3a2", "#e2b540", "#1c4286"], "214": ["#ebd3a2", "#a36752", "#4f4086"], "270": ["#da525d", "#f5ecc2", "#6b7140", "#437742"], "151": ["#f5ecc2", "#f99d1b", "#064f6e"], "343": ["#ae5224", "#ebd3a2", "#635a3a", "#064f6e"]};
+const PLATE_SWATCHES = {"241": ["#dd4027", "#ffefae", "#c5a56e", "#547076"], "295": ["#fdbf68", "#fff200", "#006eb8", "#1e0e3f"], "344": ["#fdc57e", "#1c4286", "#a36aa5", "#111314"], "50": ["#ebd3a2", "#4e1d4c"], "94": ["#ebd3a2", "#004f46"], "104": ["#f5ecc2", "#a62c37"], "60": ["#ffefae", "#12354e"], "321": ["#f5ecc2", "#253122", "#97acc8", "#b59392"], "52": ["#f5ecc2", "#111314"], "234": ["#fdc57e", "#71502f", "#a7d4e4"], "266": ["#e31f26", "#ebd3a2", "#8fa071", "#00978d"], "310": ["#f5ecc2", "#eeb480", "#837e31", "#253122"], "296": ["#f5ecc2", "#d8a37b", "#71502f", "#34454c"], "190": ["#ebd3a2", "#d96629", "#111314"], "243": ["#bb7125", "#ebd3a2", "#6b7140", "#34454c"], "246": ["#f8b6ba", "#a84222", "#f5ecc2", "#fdc57e"], "126": ["#ebd3a2", "#e2b540", "#1c4286"], "214": ["#ebd3a2", "#a36752", "#4f4086"], "270": ["#da525d", "#f5ecc2", "#6b7140", "#437742"], "151": ["#f5ecc2", "#f99d1b", "#064f6e"], "343": ["#ae5224", "#ebd3a2", "#635a3a", "#064f6e"]};
 const plateOf = k => (WADA[k]&&WADA[k].plate) || k;
 const SITE_COLOUR = 296;
 
