@@ -489,9 +489,10 @@ function renderJournal(list, book){
   let row=0, pg=0, x=0, k=0, html=""; const rowY=[0];
   const pageX=g=> g*(PW+gut);
   items.forEach((it,n)=>{
-    let w=it.prints.reduce((a,q)=>a+rh*q.r,0)+hair*(it.prints.length-1);
-    const sc = w>PW*.92 ? (PW*.92-hair*(it.prints.length-1))/(w-hair*(it.prints.length-1)) : 1;   // a wide cluster is shrunk to fit its page
-    if(sc<1) w=PW*.92;
+    // every print shares one height and is never cropped; a cluster too wide for its page shows one print fewer
+    const W_=pr=>pr.reduce((a,q)=>a+rh*q.r,0)+hair*(pr.length-1);
+    while(it.prints.length>1 && W_(it.prints)>PW*.92) it.prints.pop();
+    let w=W_(it.prints);
     // every row starts at the very left; the space between entries varies (on the right page, from the spine)
     const indent=()=> pg===0 ? 0 : col*Math.floor(rnd(++k)*3)*.5;
     // hand placement where set: jRow starts a new row, jPage moves to the next page, jGap sets the space before (in columns)
@@ -500,15 +501,13 @@ function renderJournal(list, book){
     let start = x===0 ? (P.jGap!=null&&pg>0 ? col*P.jGap : indent()) : x + (P.jGap!=null ? col*P.jGap : col*(.5+Math.floor(rnd(++k)*2)*.5));   // half a column to a column between entries, so the sheet feels full
     if(P.jGap==null) start=Math.round(start/(col/2))*(col/2);   // hand-set gaps are kept exact
     if(x===0 && start+w>PW) start=0;                  // a fresh page always takes the cluster
-    let fit=1;                                          // a cluster that nearly fits the space left is eased down (to 80%) rather than leaving a gap
-    if(x>0 && start+w>PW && PW-start>=w*.8){ fit=(PW-start)/w; w=PW-start; }
     if(start+w>PW){                                     // no room: next page, or the next row
       pg++; x=0; if(pg>=pages){ pg=0; row++; }
       start=Math.round(indent()/(col/2))*(col/2);
       if(start+w>PW) start=0;
     }
     while(rowY.length<=row) rowY.push(rowY.length? rowY[rowY.length-1]+pitch+rh*(rnd(++k)*.3) : 0);
-    let cx=pageX(pg)+start, y=rowY[row], h=rh*sc*fit;
+    let cx=pageX(pg)+start, y=rowY[row], h=rh;
     html+=`<div class="jset" style="left:${cx}px;top:${y+(rh-h)}px;height:${h}px">`+
       it.prints.map((q,j)=>{ const pw=h*q.r, l=it.prints.slice(0,j).reduce((a,z)=>a+h*z.r+hair,0);
         return `<a href="/${it.p.slug}/" style="left:${l}px;width:${pw}px"><img loading="lazy" src="${q.src}" alt="${altText(it.p,q.i)}"></a>`; }).join("")+
